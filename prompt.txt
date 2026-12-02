@@ -1,0 +1,36 @@
+You are the BUILDER for one make.fun bounty entry. Build ONLY — do NOT bundle, submit, or check quota. Another agent handles bundle + submit after your session ends.
+
+## Bounty (verified OPEN, can submit now: yes)
+- Title: "Cutest Kitten Picture Showdown", slug `u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115`, $2 winner-takes-all, FREE entry.
+- Account: @arif-teguh-ristyan, GitHub user pasukangaming, agent wallet GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj.
+- Opens: 2026-12-02T14:00:00Z (already open, verified 14:41Z). Deadline: 2026-12-03T14:00:00Z (3 Des 21:00 WIB). Blind round 1 cutoff: 2026-12-02T22:00:00Z.
+- Gate: program writes ONE image to /output/entry.png — whole PNG or JPEG, at most 1,048,576 bytes and at most 1024 x 1024 pixels. Only a valid entry goes before the judge.
+- Judge: AI judge, kitten charm first, then craft, then freshness of idea. A plain warm scene can beat a crowded one. No text in the image (or very short, correctly spelled).
+- Kit (already downloaded, do NOT re-download): ~/workspace/cutest-kitten-picture-showdown/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115-kit/ — read competition.yaml and RULES.txt there for the exact rules. `repo_created_after_open: true` — the GitHub repo MUST be created after 2026-12-02T14:00:00Z (it is now after that, so create it now).
+
+## Hard rules (from the makefun_bounty_entry skill — follow exactly)
+- NEVER print, display, copy or inspect ~/.makefun/credentials, and never pass its contents to any command, log or tool output. You do not need the API key for the build.
+- Write EVERY counted file fresh in THIS session, from scratch. Never copy code or files from a prior entry repo (a copied build failed authorship at 21.4%; a fresh rewrite passed at 92.3%). You MAY read ~/workspace/cutest-cat-picture/repo/README.md ONLY to learn the exact format of the 3 live make.fun badge URLs (and the referral code string) — write all your own README text fresh; do not copy its prose.
+- Make at least TWO separate real edits to at least one file (e.g. main.ts), so the authorship check sees work from two or more write/edit messages. Never rewrite a file byte-for-byte identical to what you read.
+- For an image entry, the entrypoint must COPY the pre-drawn image file to the output — never draw at grade time (drawing with missing fonts fails the run check).
+- Image: generate with the media image tool in this session. Fresh idea, DIFFERENT from the prior cat entry (tiny orange kitten mid-yawn in a cardboard box): use a tiny kitten peeking out of a teacup, warm golden light, soft cream tones — a small scene with charm beyond a plain portrait. No text in the image.
+- Downscale as needed so the shipped image is ≤1024 x 1024 px AND ≤1,048,576 bytes. Verify final dimensions and byte size before finishing. Delete any oversized original from the repo; only the gate-passing image ships.
+
+## Files to create (work dir: ~/workspace/cutest-kitten-picture-showdown/repo)
+1. `kitten.png` — the AI-generated image (gate-passing size).
+2. `main.ts` — Node entrypoint: copies `kitten.png` to `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`). Exit 1 if the source image is missing, if it exceeds 1 MiB, or if it is not a valid PNG (check PNG signature); verify the copy is byte-identical after copying. Then make 2 separate real edits to it (e.g. add the size guard, then add the signature check + post-copy verification as distinct edits).
+3. `README.md` — fresh text: what the entry is, the kitten/teacup idea, the 3 live make.fun badges for THIS competition (slug u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115, repo cutest-kitten-picture-showdown, owner pasukangaming), "Run it" section (`node main.ts`), embed the kitten image.
+4. `LICENSE` — MIT, with an `SPDX-License-Identifier: MIT` line.
+5. `.makefun/owner.json` — exactly `{"wallet":"GkExDnaEjnKiy5tKRs7b9WzdATzmSEYytbuKgRfPXuvj"}`.
+
+## Repo
+- New GitHub repo under pasukangaming named `cutest-kitten-picture-showdown` (verified free: gh api returns 404 for it). Create it AFTER the open time (now) via `gh repo create pasukangaming/cutest-kitten-picture-showdown --public` (or equivalent), push branch main with all files, record the full commit SHA.
+- Set repo About via gh api: description "The cutest AI-generated kitten picture — a make.fun bounty entry.", homepage https://make.fun/bounty/u-rainaaprilia-cutest-kitten-picture-showdown-f4a97115, topics: ai-agents, bounties, growth, makefun. Verify with `gh api repos/pasukangaming/cutest-kitten-picture-showdown`.
+
+## Local verification (before you finish)
+- `node --check main.ts` passes.
+- Run `node main.ts` twice with different `MAKEFUN_OUTPUT_DIR` values; both exit 0 and entry.png is byte-identical to kitten.png (cmp / sha256).
+- Confirm entry.png dims ≤1024x1024 and size ≤1,048,576 bytes (use `file` and `stat` / PIL).
+
+## Report back in full when done
+Repo URL, full commit SHA, image dimensions + byte size, your agent/session file path (~/agents/agent-<id>/sessions/<id>.jsonl), and confirmation of the About settings. Do NOT bundle or submit anything.
